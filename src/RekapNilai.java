@@ -59,6 +59,20 @@ public class RekapNilai {
 
         } while (nilai != SELESAI);
 
+        System.out.println();
+        if (jumlahSah == 0) {
+            System.out.println("Nilai sah   : 0");
+            System.out.println("Rata-rata   : 0,00");
+            System.out.println("Status      : TIDAK LULUS");
+        } else {
+            double rata = total / jumlahSah;
+            String status = rata >= 60 ? "LULUS" : "TIDAK LULUS";
+
+            System.out.println("Nilai sah   : " + jumlahSah);
+            System.out.println("Rata-rata   : " + String.format("%.2f", rata));
+            System.out.println("Status      : " + status);
+        }
+
         input.close();
     }
 }
